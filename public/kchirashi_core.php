@@ -88,7 +88,7 @@ function kc_check_text(string $lab, string $t, array $prices, array $p, array $r
     if (preg_match('/プレゼント|進呈|もれなく|差し上げ|おまけ/u', $n, $m)) $lk[] = $w . 'の「' . $m[0] . '」：全員に渡す物には金額の上限があります。消費者庁のページで今の数字を見ましたか';
     if (preg_match('/アレルギー対応|不使用|アレルゲンフリー/u', $n, $m)) $lk[] = $w . 'の「' . $m[0] . '」は、材料の袋を見て確かめましたか。同じ台や油も見ましたか';
     if (preg_match('/本日|今日|きょう|明日|今週|来週|今月|来月/u', $n, $m)) $lk[] = $w . 'の「' . $m[0] . '」は、紙が残っているあいだに変わります。日付で書きませんか';
-    if (preg_match('/[\p{Thai}\p{Hangul}\p{Cyrillic}\p{Arabic}\p{Devanagari}]+/u', $t, $m)) $lk[] = $w . 'の「' . $m[0] . '」は、日本語の字ではありません。AI の案に、よその言葉が混ざることがあります';
+    if (preg_match('/(?:(?=\p{L})[\p{Thai}\p{Hangul}\p{Cyrillic}\p{Arabic}\p{Devanagari}])+/u', $t, $m)) $lk[] = $w . 'の「' . $m[0] . '」は、日本語の字ではありません。AI の案に、よその言葉が混ざることがあります';
 }
 /** 使ってよい数。お店の事実・記録と、お店のことと、商品に書いてある数。 */
 function kc_known(array $r, array $goods, array $p): array { $t = array($r['facts'], $r['hours'], $r['addr'], $r['mark'], $r['closed']); foreach ($goods as $g) $t[] = $g['name'] . "\n" . $g['desc_'] . "\n" . $g['price'] . "\n" . $g['next_price'] . "\n" . ($g['asked'] ?? ''); return array_merge(array('1'), kc_nums(implode("\n", $t))[1]); }
