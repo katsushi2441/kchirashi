@@ -1,0 +1,6 @@
+outputs/
+*.sqlite
+kchirashi_data/
+public/kchirashi_config.php
+__pycache__/
+.env

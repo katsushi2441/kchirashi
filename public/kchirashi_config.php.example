@@ -1,0 +1,21 @@
+<?php
+/** Kurage チラシ・POP の設定。このファイルを kchirashi_config.php という名前で、kchirashi.php と同じ場所に置く。 */
+define('KC_ORG_NAME', 'サンプル食堂');                  // 画面に出す店や会社の名前
+define('KC_SETUP_PASS', '');                            // 最初の1人を登録するときだけ使う合言葉。長いものを決めて書く。登録が済んだら消してよい
+
+// ---- Claude Code などの AI をつなぐ入口（MCP）。使わないなら空のまま ----
+// 24字以上。作り方の例: php -r "echo bin2hex(random_bytes(24));"
+define('KC_MCP_TOKEN', '');
+
+// ---- 画面の「AIに案を頼む」（OpenAI 互換の API）。使わないなら空のまま ----
+// お店の事実、来てほしい人、してほしいこと、商品の名前と説明が、ここに書いたつなぎ先へ送られる
+define('KC_API_BASE', '');                              // 例 'http://192.0.2.10:11434/v1'（社内の Ollama）・'https://api.openai.com/v1'
+define('KC_API_KEY', '');                               // 社内の Ollama なら、空でない文字を何か入れる（例 'local'）
+define('KC_MODEL', '');                                 // 例 'gemma4:12b-it-qat'
+define('KC_JSON_MODE', true);                           // 返事の形。'schema'＝形まで指定（Ollama はこれ）・true＝JSON とだけ指定・false＝指定しない
+// define('KC_EXTRA_PARAMS', array('reasoning_effort' => 'none'));   // 社内の Ollama で gemma4 など考える型のモデルを使うとき
+define('KC_DAY_MAX', 200);                              // AI の回数の上限（1日）
+define('KC_PERSON_HOUR', 40);                           // 1人の1時間
+
+// define('KC_BRAND_COLOR', '#b5481d');                 // 画面の色（白い字が読める濃さの色）
+// define('KC_DATA_DIR', __DIR__ . '/kchirashi_data');   // データの置き場。公開フォルダの外に置けるなら、そのほうが安全
