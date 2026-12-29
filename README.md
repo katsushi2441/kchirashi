@@ -3,6 +3,7 @@
 お店のチラシ、メニュー、POPを、1か所に置いた税込の値段から組んで、A4のPDFにするシステムです。刷る前に点検し、刷ったあとに値段が変わると、刷り直す紙と、はがす紙が分かります。
 
 - デモ: https://proto.exbridge.jp/kchirashi/
+- 導入版（Kurage App Store）: https://kappstore.exbridge.jp/app.php?id=7dc6ea5367b72ca4
 - 組の本『AI駆動 チラシ・メニュー・POPの作り方』: https://www.exdirect.net/mind/chirashi-pop
 - 入れ方: [docs/01_setup.md](docs/01_setup.md)
 - Claude Code などの AI から使う（MCP）: [docs/02_mcp.md](docs/02_mcp.md)

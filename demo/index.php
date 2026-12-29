@@ -1,7 +1,7 @@
 <?php
 // デモのトップ：Kurage チラシ・POP の説明。画面は kchirashi.php
 $url = 'https://proto.exbridge.jp/kchirashi/';
-$kapp = '';   // Kurage App Store の商品の番号
+$kapp = '7dc6ea5367b72ca4';   // Kurage App Store の商品の番号
 $title = 'チラシ・メニュー・POPを同じ値段で作り、刷り直す紙が分かるシステム（Kurage チラシ・POP）';
 $desc = 'お店のチラシ、メニュー、POPを、1か所に置いた税込の値段から組んでPDFにするシステムのデモです。税込の抜け、違う曜日、終わった日付、文字のはみ出しを刷る前に止めます。値段を変えると、刷り直す紙とはがす紙が分かります。';
 $share = '【Kurage チラシ・POP】チラシ・メニュー・POPを、同じ税込の値段で作るシステム。値段を変えると、刷り直す紙が分かります。架空の食堂の見本で試せます。';
