@@ -7,6 +7,8 @@ const KC_RULE_KEYS = array('shop' => '店の名前', 'addr' => '住所', 'mark' 
 /** 言い切りは直すまで止める。比べる言葉は、根拠を書けば人が決める。 */
 const KC_SURE = array('必ず', '絶対', '完全に', '100%', '誰でも', 'だれでも');
 const KC_CLAIMS = array('日本一', '世界一', '業界一', '地域一', '県内一', '市内一', '一番人気', '人気no.1', 'no.1', 'ナンバーワン', '第1位', '売上1位', '最高級', '最安', '激安', '満足度', 'どこよりも', '他店より');
+/** 一覧に無い言い方の「一番」「1位」など。場所や順番を言う「一番上」「一番奥」「一番目」は比べる言葉ではないので除く。 */
+const KC_CLAIM_RE = '/(?:一番|いちばん)(?!上|下|奥|手前|左|右|前|後ろ|うしろ|端|最初|はじめ|初め|最後|目|町|線|のりば|乗り場|出口)|ナンバー\\s*1|1位|最大級|トップクラス|随一/u';
 /** 食べ物の持ち帰りの税率が変わる日（2026年12月に国税庁の案内で確かめた。変わったら直す）。 */
 const KC_TAX_DAYS = array('2027-04-01' => '8%から1%', '2029-04-01' => '1%から8%');
 
@@ -79,7 +81,8 @@ function kc_check_text(string $lab, string $t, array $prices, array $p, array $r
     if (preg_match_all('/(\d[\d,]*)(万)?\s*円\s*(引|割|オフ|以上|以下|未満|分)?/u', $n, $m, PREG_SET_ORDER)) foreach ($m as $x) { $y = (int)str_replace(',', '', $x[1]) * (($x[2] ?? '') !== '' ? 10000 : 1); $s = kc_yen($y); if ($y === 0 || ($x[3] ?? '') !== '') $lk[] = $w . 'の「' . trim($x[0]) . '」には、だれが、いつまで、何回までかの条件が、近くにありますか'; elseif (!in_array($y, $prices, true)) $st[] = $w . 'の' . $s . 'は、この紙の商品の値段にありません。値段は商品の欄から出すので、文には書かないでください'; elseif (!str_contains($n, '税込')) $st[] = $w . 'の' . $s . 'に「税込」がありません'; }
     foreach (kc_lines($r['words']) as $x) if (str_contains($low, mb_strtolower(kc_nf($x)))) $st[] = $w . 'に、書かないと決めた「' . $x . '」が入っています';
     foreach (KC_SURE as $x) if (str_contains($low, $x)) $st[] = $w . 'の「' . $x . '」は、言い切りです。本当にしていることに書き直してください';
-    foreach (KC_CLAIMS as $x) if (str_contains($low, $x)) { if (kc_pad((string)$p['basis']) === '') $st[] = $w . 'に「' . $x . '」があります。だれが、いつ、何と比べて調べたかを「見せられる根拠」に書くか、消してください'; else $lk[] = $w . 'の「' . $x . '」は、書いた根拠をお客様に見せられますか'; break; }
+    $cl = array_values(array_filter(KC_CLAIMS, fn($x) => str_contains($low, $x))); if (!$cl && preg_match(KC_CLAIM_RE, $low, $m)) $cl = array($m[0]);
+    foreach (array_slice($cl, 0, 1) as $x) { if (kc_pad((string)$p['basis']) === '') $st[] = $w . 'に「' . $x . '」があります。だれが、いつ、何と比べて調べたかを「見せられる根拠」に書くか、消してください'; else $lk[] = $w . 'の「' . $x . '」は、書いた根拠をお客様に見せられますか'; break; }
     if ($r['tel'] !== '' && preg_match_all('/0\d{1,4}-\d{1,4}-\d{3,4}/', $n, $m)) foreach ($m[0] as $x) if ($x !== kc_nf($r['tel'])) $st[] = $w . 'の電話番号（' . $x . '）が、お店の電話と違います';
     foreach (kc_nums($n)[2] as $d) {
         $y = $d['y']; if (!$y) { $y = (int)substr($from ?: kc_today(), 0, 4); $g = $d['m'] - (int)substr($from ?: kc_today(), 5, 2); $y += $g < -6 ? 1 : ($g > 9 ? -1 : 0); } $l = $d['m'] . '月' . $d['d'] . '日'; if (!checkdate($d['m'], $d['d'], $y)) { $st[] = $w . 'の' . $l . 'は、暦に無い日です'; continue; } $ymd = sprintf('%04d-%02d-%02d', $y, $d['m'], $d['d']);
